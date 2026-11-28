@@ -1,0 +1,13 @@
+# Hla 2015 Figs 14 and 15, read by eye from the printed figures (+-5 to 8 K, +-2 % conversion). Not true digitisation.
+# Runs 1a-3a, no membrane. Fig 14 = shell-wall thermocouple readings (not gas temperature). Fig 15 outlet conversion = measured. Model curve values are Hla's own, not data.
+z_mm,T_C_Run3a_Tin357,T_C_Run2a_Tin376,T_C_Run1a_Tin413
+12,360,381,430
+72,355,386,493
+132,348,391,508
+192,341,400,494
+252,335,417,478
+312,328,432,464
+372,319,436,446
+432,311,431,431
+492,302,420,415
+540,296,407,402

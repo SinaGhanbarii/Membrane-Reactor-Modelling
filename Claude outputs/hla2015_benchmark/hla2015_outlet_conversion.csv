@@ -1,0 +1,5 @@
+# Outlet CO conversion, % (Fig 15 markers = measured; model = Hla's own curve end value, read by eye)
+run,Tin_C,X_CO_measured_pct,X_CO_hla_model_pct
+3a,357,25.5,29
+2a,376,87.4,88
+1a,413,92,92.5

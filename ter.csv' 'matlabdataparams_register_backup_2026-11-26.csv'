@@ -1,0 +1,29 @@
+[1mdiff --git "a/matlab\\data\\params_register.csv" "b/Claude outputs\\hla2015_benchmark\\params_register_proposed.csv"[m
+[1mindex a483092..8b302a9 100644[m
+[1m--- "a/matlab\\data\\params_register.csv"[m
+[1m+++ "b/Claude outputs\\hla2015_benchmark\\params_register_proposed.csv"[m	
+[36m@@ -13,6 +13,7 @@[m [mrate.K1.validity.T_K,,,,range,,573,633,,,[m
+ rate.K1.validity.yCO_dry,,,,range,,0.03,0.1,,,[m
+ rate.K1.validity.P_bar,,,,range,,3,9,,,[m
+ rate.K1.validity.note,about; tube runs at 3 and 9 bar,,,meta,,,,,,[m
+[32m+[m[32mrate.K1.benchmark_note,"Benchmark vs Hla et al. (2015) runs a (26 Nov 2026, our 1D model; project note benchmark/hla2015-benchmark-results.md): with the working basis (mol cm-3) the coded K1 rate still has to be scaled by about 0.05-0.08 (0.07 at wall U 3.5 W/m2/K) to reproduce the 357/376 C ignition step at 16 bar, 64.5 % CO; the literal basis (mol dm-3) would need about 1e-6. This favours the working basis over the literal one by orders of magnitude, but the residual factor of about 14 is unexplained (different catalyst, Keiski Fe-Cr vs Hla HT-WGS; pressure and CO extrapolation; possibly pore diffusion). Not a reproduction of Keiski's own data. Fitted on the same runs, so not a validation.",,,meta,,,,,,[m
+ rate.G1.label,"Keiski constants re-used in partial pressures (Barbieri 2011, Caravella 2016)",,,meta,,,,,,[m
+ rate.G1.basis,partial pressure; unit conversion not stated by the re-users,,,meta,,,,,,[m
+ rate.G1.k0,220000000000.0,unit not verified (R11 gives mol m-3 s-1),Barbieri 2011 Eq.10 (R11),reported,"exp(26.1)=2.16e11, so (to rounding of ln k0) K1 constant carried over unchanged",,,reuses:rate.K1.ln_k0,,[m
+[36m@@ -38,6 +39,7 @@[m [mrate.G2.validity.T_K,,,,range,,633.15,723.15,,,[m
+ rate.G2.validity.yCO_dry,,,,range,,0.04,0.65,,,[m
+ rate.G2.validity.P_bar,,,,range,,1.01325,1.01325,,,[m
+ rate.G2.validity.note,"Fit window of Hla 2009 (HTC2): 360-450 C, about atmospheric pressure (point value 1.01325 bar), CO 4-65 % dry. Hla 2015 validated the same law without refitting at 350-413 C inlet, 15-16 bar abs, 64.5 % CO dry (T 623-686 K, CO 0.6-0.7, P 15-16 bar).",,,meta,,,,,,[m
+[32m+[m[32mrate.G2.benchmark_note,"Benchmark vs Hla et al. (2015) runs a (26 Nov 2026, our 1D model; project note benchmark/hla2015-benchmark-results.md): the printed G2 rate ignites all three runs at the inlet (X_CO 90-92 %, measured 25.5 / 87.4 / 92.2); reproducing the 357/376 C step needs G2 x 0.23-0.38 depending on the wall U (2.1-4 W/m2/K). Not reconciled with the statement above that Hla 2015 validated the same law without refitting; Hla's own model is 2D CFD and its curves start about 8-13 K below the nominal inlet temperature (read by eye from Fig. 14). Status: not validated against Hla 2015 in this model.",,,meta,,,,,,[m
+ rate.G3.label,"Amadeo and Laborde (1995) Langmuir-Hinshelwood, Cu-ZnO, out-of-regime contrast",,,meta,,,,,,[m
+ rate.G3.status,not implemented; the LH rate expression itself is not transcribed,,,meta,,,,,,[m
+ rate.G3.validity.T_K,,,,range,,473,573,,,[m
+[36m@@ -119,7 +121,7 @@[m [mcases.target.T_range_K,573.15;743.15,K,project window,reported,,,,,,[m
+ cases.target.P_ret_bar,4;5,bar,project window,reported,,,,,,[m
+ cases.target.P_perm,101325.0,Pa,project window: near atmospheric,reported,,,,,,[m
+ cases.target.yCO_dry,0.25;0.5,-,project window,reported,,,,,,[m
+[31m-cases.target.steam_to_CO,3;4,-,project window,reported,,,,,,[m
+[32m+[m[32mcases.target.steam_to_CO,3;4,-,project window,assumed,,,,,,[m
+ cases.target.test_feed_mmol_s.CO,0.4,mmol/s,"Step 1 test feed (40 % CO dry, S/CO 3)",reported,,,,,,[m
+ cases.target.test_feed_mmol_s.H2O,1.2,mmol/s,"Step 1 test feed (40 % CO dry, S/CO 3)",reported,,,,,,[m
+ cases.target.test_feed_mmol_s.CO2,0.15,mmol/s,"Step 1 test feed (40 % CO dry, S/CO 3)",reported,,,,,,[m
