@@ -67,6 +67,7 @@ membrane.M8.Pm0,7.73e-07,mol m m-2 s-1 Pa-n,"Hla 2015 R08, p.5",reported,,,,need
 membrane.M8.Ea,22000.0,J/mol,Hla 2015 R08,reported,,,,,,
 membrane.M8.n,0.5,-,Hla 2015,reported,,,,,,
 membrane.M8.delta,0.0001,m,Hla 2015 Sec 2.4 and abstract,reported,,,,,,
+membrane.M8.support,"not stated (Hla 2015)",,"Hla 2015 R08, Sec 2.4 (no support described; checked 3 Dec 2026)",meta,"100 um thickness reported; support not stated, so do not infer thick or self-supported (B1 point 7).",,,,,
 membrane.M8.validity.T_K,,,,range,,573,773,,,
 membrane.M8.validity.note,"300-500 C, 1-8 barg",,,meta,,,,,,
 membrane.M4.label,"Fernandez et al. (2015) Pd-Ag on alumina, 3.2 um (pre-exponential not stated)",,,meta,,,,,,
