@@ -32,7 +32,19 @@ Qwall = 0;
 if strcmp(c.wall, 'cooled'), Qwall = c.U * pi * c.D_s * (T - c.T_wall); end
 dT = 0;
 if ~strcmp(c.wall, 'isothermal')
-    dT = (Qrxn - Qwall) / (max(F, 0)' * nasa_props(T));
+    cpv = nasa_props(T);
+    Cth = max(F, 0)' * cpv;                          % W/K, heat capacity flow of the retentate
+    if isfield(c, 'perm_thermal') && strcmp(c.perm_thermal, 'equil')
+        % Permeate H2 stream at the bed temperature (limit of fast bore-to-bed exchange, no sweep). Its heat capacity flow
+        % G*cp_H2 adds to the bed's when the permeate flows with the bed and is subtracted when it flows towards z = 0.
+        Cp = G * cpv(k.idx.H2);
+        if strcmp(c.flow, 'counter'), Cp = -Cp; end
+        if Cth + Cp <= 0.05 * Cth
+            error('reactor_rhs:perm_thermal', 'Effective heat capacity flow is not positive (bed %.3g W/K, permeate %.3g W/K).', Cth, Cp);
+        end
+        Cth = Cth + Cp;
+    end
+    dT = (Qrxn - Qwall) / Cth;
 end
 
 dP = 0;

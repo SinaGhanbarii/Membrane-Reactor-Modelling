@@ -25,6 +25,7 @@ c.dp = 'off';    c.mu = [];
 c.perm_scale = 1;
 c.flow = 'cocurrent';   c.sweep = 0;   % sweep = inert sweep gas on the permeate side, mol/s
 c.backperm = 'on';   % with a sweep, H2 flows back into the retentate where its pressure is higher on the permeate side
+c.perm_thermal = 'off';   % 'equil': the permeate H2 stream (no sweep) is at the bed temperature, so its heat capacity flow enters the bed energy balance (B6)
 
 fn = fieldnames(ov);
 for k = 1:numel(fn)
@@ -53,7 +54,14 @@ end
 if ~isnumeric(c.sweep) || ~isscalar(c.sweep) || ~isfinite(c.sweep) || c.sweep < 0
     error('make_case:sweep', 'sweep must be a single value >= 0 [mol/s].');
 end
-if c.sweep == 0, c.flow = 'cocurrent'; end   % without a sweep the direction changes nothing
+if ~ischar(c.perm_thermal) || ~any(strcmp(c.perm_thermal, {'off', 'equil'}))
+    error('make_case:perm_thermal', 'perm_thermal must be off or equil.');
+end
+if strcmp(c.perm_thermal, 'equil') && c.sweep > 0
+    error('make_case:perm_thermal', 'perm_thermal = equil is for the no-sweep (vacuum) case; the sweep gas has no energy balance.');
+end
+% without a sweep the direction changes nothing for the composition, but it does once the permeate stream exchanges heat with the bed
+if c.sweep == 0 && strcmp(c.perm_thermal, 'off'), c.flow = 'cocurrent'; end
 if strcmp(c.dp, 'on') && isempty(c.mu)
     error('make_case:mu', 'dp = on needs the gas viscosity mu [Pa s].');
 end

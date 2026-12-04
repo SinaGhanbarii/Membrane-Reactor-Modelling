@@ -11,8 +11,22 @@ end
 Gmax = c.F_in(4) + c.F_in(1);
 miss = @(G0) endpoint(p, c, G0);
 lo = 1e-12 * Gmax;
-hi = 2 * Gmax;   % the root is at most Gmax; the margin keeps the sign change when recovery is almost 100 %
-if miss(lo) > 0 || miss(hi) < 0
+% The root is at most Gmax (all the feed H2 plus all the CO that can shift), so G(L) > 0 for every G0 above Gmax and a small
+% margin keeps the sign change when recovery is almost 100 %. Keep the upper end close to Gmax: with the permeate heat coupling
+% the bed's heat capacity flow is F cp - G cp_H2, and a G0 of 2 Gmax drives a cooled bed far below its solution, to the wall
+% temperature and under the 300 K limit of the N2 data (nasa_props:range), although the converged solution stays above it.
+hi = 1.01 * Gmax;
+if miss(lo) > 0
+    % Less than lo permeates over the whole bed (no H2 can cross, or a negligible amount), so the root is G0 = 0: the permeate
+    % stream stays empty and the bed is the bed without permeation. This is the solution, not a failure.
+    sol = integrate_bed(p, c, 0);
+    if numel(sol.z) < 201
+        error('solve_countercurrent:stopped', 'Integration stopped at z = %.4g m of %.4g m.', sol.z(end), c.L);
+    end
+    sol.no_permeation = true;
+    return
+end
+if miss(hi) < 0
     error('solve_countercurrent:bracket', ['No sign change in G(L) between %.3g and %.3g mol/s. ' ...
           'Check that H2 can permeate (membrane, pressures, backperm).'], lo, hi);
 end

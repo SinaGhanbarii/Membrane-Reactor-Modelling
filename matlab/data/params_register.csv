@@ -122,6 +122,8 @@ cases.hla2015.permeate_pressure,101325.0,Pa,Hla 2015 Sec 2.4: atmospheric (perme
 cases.target.T_range_K,573.15;743.15,K,project window,reported,,,,,,
 cases.target.P_ret_bar,4;5,bar,project window,reported,,,,,,
 cases.target.P_perm,101325.0,Pa,project window: near atmospheric,reported,,,,,,
+cases.vacuum.P_perm,20000.0,Pa,"Assumed vacuum-pump permeate pressure (Sina, 4 Dec 2026); Phase 1 (LOG, 27 Oct) used 0.15-0.2 bara",assumed,"H2SITE uses a vacuum pump (supervisor point 11, B1) but the pressure is not known, and the manual and the HAZOP disagree. This is not H2SITE's value. The default base case (cases.target.P_perm, atmospheric) is unchanged, so the verification reference numbers stay valid; use this as an explicit P_perm override. Making it the default needs the reference numbers regenerated from the Python reference.",,,,,
+sweep.P_perm,,Pa,Assumed: vacuum range around cases.vacuum.P_perm up to atmospheric (not from H2SITE),sweep,"Bounds are an assumption, not from a paper: 0.1 bar (good vacuum) to 1.01325 bar (the atmospheric base case and Hla 2015 permeation test).",,,,10000,101325
 cases.target.yCO_dry,0.25;0.5,-,project window,reported,,,,,,
 cases.target.steam_to_CO,3;4,-,project window,assumed,,,,,,
 cases.target.test_feed_mmol_s.CO,0.4,mmol/s,"Step 1 test feed (40 % CO dry, S/CO 3)",reported,,,,,,

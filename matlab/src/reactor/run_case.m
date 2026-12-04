@@ -18,6 +18,9 @@ for i = 1:n
     for j = 1:numel(names), prof.(names{j})(i) = d.(names{j}); end
     flags = [flags, d.flags];   %#ok<AGROW>
 end
+if isfield(s, 'no_permeation') && s.no_permeation
+    flags{end + 1} = 'counter-current: no net H2 permeation, permeate stream empty (bed as without a membrane)';
+end
 
 pr = s.F(:, 4) ./ sum(s.F, 2) .* s.P ./ max(prof.pperm, 1e-9 * c.P_perm);   % retentate over permeate H2 partial pressure
 prof.pinch_ratio = pr;
